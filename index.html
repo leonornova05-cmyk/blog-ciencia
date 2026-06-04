@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Pequeños Científicos</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f6fbff;
+color:#333;
+}
+
+/* HEADER */
+
+header{
+
+background:
+linear-gradient(
+90deg,
+#4fc3f7,
+#8e24aa
+);
+
+padding:20px;
+
+color:white;
+
+position:sticky;
+
+top:0;
+
+z-index:100;
+
+}
+
+.nav{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+flex-wrap:wrap;
+
+}
+
+.logo{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+font-size:28px;
+
+font-weight:bold;
+
+}
+
+.logo img{
+
+width:60px;
+
+}
+
+.menu a{
+
+color:white;
+
+text-decoration:none;
+
+margin:10px;
+
+font-weight:bold;
+
+}
+
+.menu a:hover{
+
+color:#ffe082;
+
+}
+
+/* HERO */
+
+.hero{
+
+text-align:center;
+
+padding:80px 20px;
+
+background:
+
+linear-gradient(
+180deg,
+#fff176,
+#81d4fa
+);
+
+}
+
+.hero h1{
+
+font-size:50px;
+
+color:#6a1b9a;
+
+}
+
+.hero p{
+
+margin-top:20px;
+
+font-size:20px;
+
+}
+
+/* CONTENIDO */
+
+.container{
+
+max-width:1200px;
+
+margin:auto;
+
+padding:30px;
+
+}
+
+.card{
+
+background:white;
+
+padding:25px;
+
+margin-bottom:25px;
+
+border-radius:20px;
+
+box-shadow:
+
+0 5px 20px
+
+rgba(0,0,0,.1);
+
+}
+
+h2{
+
+color:#6a1b9a;
+
+margin-bottom:20px;
+
+}
+
+.experimentos{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(
+auto-fit,
+minmax(300px,1fr)
+);
+
+gap:20px;
+
+}
+
+.exp img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+border-radius:15px;
+
+}
+
+/* PERFIL */
+
+.perfil{
+
+text-align:center;
+
+}
+
+#fotoPerfil{
+
+width:180px;
+
+height:180px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:6px solid #4fc3f7;
+
+}
+
+/* FORM */
+
+input,
+textarea{
+
+width:100%;
+
+padding:12px;
+
+margin-top:10px;
+
+border-radius:10px;
+
+border:1px solid #ddd;
+
+}
+
+textarea{
+
+height:140px;
+
+}
+
+button{
+
+background:#8e24aa;
+
+color:white;
+
+padding:12px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+margin-top:15px;
+
+}
+
+button:hover{
+
+background:#6a1b9a;
+
+}
+
+.entrada{
+
+padding:20px;
+
+background:#f5f5f5;
+
+border-radius:15px;
+
+margin-top:20px;
+
+}
+
+footer{
+
+background:#4fc3f7;
+
+color:white;
+
+padding:25px;
+
+text-align:center;
+
+}
+
+@media(max-width:768px){
+
+.hero h1{
+
+font-size:35px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="nav">
+
+<div class="logo">
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png">
+
+<span>
+Pequeños Científicos
+</span>
+
+</div>
+
+<div class="menu">
+
+<a href="#bienvenidos">Bienvenidos</a>
+
+<a href="#nosotros">Sobre Nosotros</a>
+
+<a href="#objetivo">Objetivo</a>
+
+<a href="#contacto">Contacto</a>
+
+<a href="#blog">Entradas</a>
+
+</div>
+
+</div>
+
+</header>
+
+
+<section
+class="hero"
+id="bienvenidos">
+
+<h1>
+
+🔬 Ciencia Divertida
+
+</h1>
+
+<p>
+
+Descubre experimentos sorprendentes para niños del nivel inicial.
+
+</p>
+
+</section>
+
+
+
+<div class="container">
+
+<div class="card perfil">
+
+<h2>
+
+📷 Foto de Perfil
+
+</h2>
+
+<input
+type="file"
+id="subirFoto">
+
+<button onclick="guardarFoto()">
+
+Subir Foto
+
+</button>
+
+<br><br>
+
+<img id="fotoPerfil">
+
+</div>
+
+
+
+<div
+class="card"
+id="nosotros">
+
+<h2>
+
+👩‍🏫 Sobre Nosotros
+
+</h2>
+
+<p>
+
+Somos un blog educativo dedicado a acercar la ciencia y los experimentos al nivel inicial mediante actividades creativas y divertidas.
+
+</p>
+
+</div>
+
+
+
+<div
+class="card"
+id="objetivo">
+
+<h2>
+
+🎯 Objetivo
+
+</h2>
+
+<p>
+
+Estimular la curiosidad, observación y creatividad mediante experiencias científicas sencillas.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+
+🧪 Experimentos
+
+</h2>
+
+<div class="experimentos">
+
+<div class="exp">
+
+<img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d">
+
+<h3>
+
+Volcán de colores
+
+</h3>
+
+<p>
+
+Mezcla bicarbonato y vinagre.
+
+</p>
+
+</div>
+
+<div class="exp">
+
+<img src="https://images.unsplash.com/photo-1576086213369-97a306d36557">
+
+<h3>
+
+Arcoíris en agua
+
+</h3>
+
+<p>
+
+Explora densidades.
+
+</p>
+
+</div>
+
+<div class="exp">
+
+<img src="https://images.unsplash.com/photo-1530210124550-912dc1381cb8">
+
+<h3>
+
+Laboratorio infantil
+
+</h3>
+
+<p>
+
+Observación y descubrimiento.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div
+class="card"
+id="blog">
+
+<h2>
+
+📝 Nuevas Entradas
+
+</h2>
+
+<input
+id="titulo"
+placeholder="Título">
+
+<textarea
+id="contenido"
+placeholder="Escribe aquí">
+
+</textarea>
+
+<button onclick="publicar()">
+
+Publicar Entrada
+
+</button>
+
+<div id="entradas"></div>
+
+</div>
+
+
+
+<div
+class="card"
+id="contacto">
+
+<h2>
+
+📩 Contacto
+
+</h2>
+
+<input
+placeholder="Nombre">
+
+<input
+placeholder="Correo">
+
+<textarea
+placeholder="Mensaje">
+
+</textarea>
+
+<button>
+
+Enviar
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<footer>
+
+© 2026 Pequeños Científicos · Blog Educativo
+
+</footer>
+
+
+<script>
+
+/* PERFIL */
+
+function guardarFoto(){
+
+let archivo=
+
+document
+.getElementById(
+"subirFoto"
+)
+.files[0];
+
+if(!archivo)
+return;
+
+let lector=
+new FileReader();
+
+lector.onload=
+function(){
+
+localStorage
+.setItem(
+"perfil",
+lector.result
+);
+
+mostrarFoto();
+
+};
+
+lector
+.readAsDataURL(
+archivo);
+
+}
+
+function mostrarFoto(){
+
+let foto=
+
+localStorage
+.getItem(
+"perfil"
+);
+
+if(foto){
+
+document
+.getElementById(
+"fotoPerfil"
+)
+.src=
+foto;
+
+}
+
+}
+
+mostrarFoto();
+
+
+
+/* ENTRADAS */
+
+let entradas=
+
+JSON.parse(
+
+localStorage
+.getItem(
+"blog"
+)
+
+)||[];
+
+
+function publicar(){
+
+let nueva={
+
+titulo:
+titulo.value,
+
+texto:
+contenido.value
+
+};
+
+entradas.unshift(
+nueva
+);
+
+localStorage
+.setItem(
+
+"blog",
+
+JSON.stringify(
+entradas
+)
+
+);
+
+mostrarEntradas();
+
+titulo.value="";
+
+contenido.value="";
+
+}
+
+
+function mostrarEntradas(){
+
+let area=
+
+document
+.getElementById(
+"entradas"
+);
+
+area.innerHTML="";
+
+
+entradas.forEach(e=>{
+
+area.innerHTML+=`
+
+<div class="entrada">
+
+<h3>
+
+${e.titulo}
+
+</h3>
+
+<p>
+
+${e.texto}
+
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+mostrarEntradas();
+
+</script>
+
+</body>
+
+</html>
